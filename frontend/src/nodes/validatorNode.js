@@ -1,4 +1,4 @@
-// validatorNode.js — routes data to valid or invalid output based on a rule
+// validatorNode.js
 
 import { useState } from 'react';
 import { BaseNode } from './BaseNode';
@@ -8,24 +8,21 @@ export const ValidatorNode = ({ id, data }) => {
 
   return (
     <BaseNode
-      title="Validator"
-      color="#607D8B"
+      id={id}
+      nodeType="validator"
       inputs={[{ id: `${id}-in` }]}
       outputs={[{ id: `${id}-valid` }, { id: `${id}-invalid` }]}
     >
       <label>
-        Rule:&nbsp;
+        Rule:
         <input
           type="text"
           placeholder="e.g. required"
           value={rule}
           onChange={(e) => setRule(e.target.value)}
-          style={{ width: 110 }}
         />
       </label>
-      <div style={{ marginTop: 4, fontSize: 10, color: '#888' }}>
-        Top → valid &nbsp;|&nbsp; Bottom → invalid
-      </div>
+      <span className="hint">Top → valid · Bottom → invalid</span>
     </BaseNode>
   );
 };

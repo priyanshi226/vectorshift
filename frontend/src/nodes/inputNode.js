@@ -8,18 +8,13 @@ export const InputNode = ({ id, data }) => {
   const [inputType, setInputType] = useState(data.inputType || 'Text');
 
   return (
-    <BaseNode
-      title="Input"
-      color="#4CAF50"
-      outputs={[{ id: `${id}-value` }]}
-    >
+    <BaseNode id={id} nodeType="customInput" outputs={[{ id: `${id}-value` }]}>
       <label>
-        Name:&nbsp;
+        Name:
         <input type="text" value={currName} onChange={(e) => setCurrName(e.target.value)} />
       </label>
-      <br />
       <label>
-        Type:&nbsp;
+        Type:
         <select value={inputType} onChange={(e) => setInputType(e.target.value)}>
           <option value="Text">Text</option>
           <option value="File">File</option>

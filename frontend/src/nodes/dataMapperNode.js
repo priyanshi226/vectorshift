@@ -1,4 +1,4 @@
-// dataMapperNode.js — remaps a field from the input to the output
+// dataMapperNode.js
 
 import { useState } from 'react';
 import { BaseNode } from './BaseNode';
@@ -8,20 +8,14 @@ export const DataMapperNode = ({ id, data }) => {
   const [toKey, setToKey] = useState(data?.toKey || '');
 
   return (
-    <BaseNode
-      title="Data Mapper"
-      color="#795548"
-      inputs={[{ id: `${id}-in` }]}
-      outputs={[{ id: `${id}-out` }]}
-    >
+    <BaseNode id={id} nodeType="dataMapper" inputs={[{ id: `${id}-in` }]} outputs={[{ id: `${id}-out` }]}>
       <label>
-        From:&nbsp;
-        <input type="text" placeholder="source key" value={fromKey} onChange={(e) => setFromKey(e.target.value)} style={{ width: 80 }} />
+        From:
+        <input type="text" placeholder="source key" value={fromKey} onChange={(e) => setFromKey(e.target.value)} />
       </label>
-      <br />
       <label>
-        To:&nbsp;&nbsp;&nbsp;
-        <input type="text" placeholder="target key" value={toKey} onChange={(e) => setToKey(e.target.value)} style={{ width: 80 }} />
+        To:
+        <input type="text" placeholder="target key" value={toKey} onChange={(e) => setToKey(e.target.value)} />
       </label>
     </BaseNode>
   );

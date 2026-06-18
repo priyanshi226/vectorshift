@@ -4,11 +4,12 @@ import { BaseNode } from './BaseNode';
 
 export const LLMNode = ({ id }) => (
   <BaseNode
-    title="LLM"
-    color="#9C27B0"
+    id={id}
+    nodeType="llm"
     inputs={[{ id: `${id}-system` }, { id: `${id}-prompt` }]}
     outputs={[{ id: `${id}-response` }]}
+    style={{ width: 210 }}
   >
-    <span>This is a LLM.</span>
+    <span>Connect a system prompt and user prompt to generate a response.</span>
   </BaseNode>
 );

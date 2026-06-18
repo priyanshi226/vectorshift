@@ -1,0 +1,44 @@
+/* flow.module.css — ReactFlow canvas wrapper */
+
+.canvas {
+  flex: 1;
+  height: 100%;
+}
+
+/* ── Override ReactFlow minimap ── */
+:global(.react-flow__minimap) {
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* ── Override ReactFlow controls ── */
+:global(.react-flow__controls) {
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+:global(.react-flow__controls-button) {
+  border-bottom: 1px solid #eee;
+}
+
+/* ── Selected node highlight ── */
+:global(.react-flow__node.selected > div) {
+  box-shadow:
+    0 0 0 2.5px #7c3aed,
+    0 20px 40px rgba(0, 0, 0, 0.14);
+}
+
+/* ── Edge animation: preserve our 6 6 dash pattern ── */
+/* ReactFlow's .animated class resets stroke-dasharray to 5 — override it. */
+:global(.react-flow__edge.animated .react-flow__edge-path) {
+  stroke-dasharray: 6 6;
+}
+
+/* ── Connection line (live preview while dragging) ── */
+:global(.react-flow__connectionline path) {
+  stroke-dasharray: 6 6;
+  stroke: #B0B7C3;
+  stroke-width: 2;
+}

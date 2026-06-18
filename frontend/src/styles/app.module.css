@@ -1,0 +1,16 @@
+/* app.module.css — top-level layout */
+
+.layout {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  background: #f0f2f7;
+}
+
+.mainColumn {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}

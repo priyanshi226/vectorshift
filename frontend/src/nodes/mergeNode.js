@@ -1,14 +1,15 @@
-// mergeNode.js — combines two inputs into a single output
+// mergeNode.js
 
 import { BaseNode } from './BaseNode';
 
 export const MergeNode = ({ id }) => (
   <BaseNode
-    title="Merge"
-    color="#00BCD4"
+    id={id}
+    nodeType="merge"
     inputs={[{ id: `${id}-in1` }, { id: `${id}-in2` }]}
     outputs={[{ id: `${id}-out` }]}
+    style={{ width: 210 }}
   >
-    <span>Combines two inputs into one.</span>
+    <span>Combines two upstream inputs into one output stream.</span>
   </BaseNode>
 );
