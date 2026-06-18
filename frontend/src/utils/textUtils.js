@@ -1,14 +1,5 @@
-// textUtils.js
-// Shared utilities for the Text node.
+// textUtils.js — shared utilities for the Text node.
 
-/**
- * Extract unique, valid JS identifiers from {{variable}} syntax.
- * - Only matches names that are legal JS identifiers.
- * - Deduplicates via Set while preserving first-seen order.
- *
- * @param {string} text
- * @returns {string[]} ordered, deduplicated variable names
- */
 export const extractVariables = (text) => {
   const regex = /\{\{([a-zA-Z_$][a-zA-Z0-9_$]*)\}\}/g;
   const seen = new Set();
@@ -19,13 +10,6 @@ export const extractVariables = (text) => {
   return [...seen];
 };
 
-/**
- * Compute a node pixel width that fits the longest line of text.
- * Clamped to a sensible min/max so the node never looks broken.
- *
- * @param {string} text
- * @returns {number} width in px
- */
 export const computeNodeWidth = (text) => {
   const maxLen = text
     .split('\n')

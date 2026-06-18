@@ -11,11 +11,9 @@ export const TextNode = ({ id, data }) => {
   const textareaRef = useRef(null);
   const updateNodeInternals = useUpdateNodeInternals();
 
-  // Derive variables and width from text — recomputed only when text changes
   const variables = useMemo(() => extractVariables(currText), [currText]);
   const nodeWidth = useMemo(() => computeNodeWidth(currText), [currText]);
 
-  // Auto-resize textarea height to fit content
   useEffect(() => {
     const ta = textareaRef.current;
     if (!ta) return;
@@ -23,7 +21,6 @@ export const TextNode = ({ id, data }) => {
     ta.style.height = `${ta.scrollHeight}px`;
   }, [currText]);
 
-  // Tell ReactFlow to re-measure handles whenever the variable list changes
   useEffect(() => {
     updateNodeInternals(id);
   }, [variables.length, id, updateNodeInternals]);

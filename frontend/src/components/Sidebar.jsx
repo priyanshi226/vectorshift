@@ -1,7 +1,7 @@
 // Sidebar.jsx
 
 import { useState } from 'react';
-import { Search } from 'lucide-react';
+import { Search, Workflow } from 'lucide-react';
 import { NODE_CONFIGS } from '../nodeConfig';
 import { SidebarNode } from './SidebarNode';
 import { ResultModal } from './ResultModal';
@@ -26,14 +26,7 @@ export const Sidebar = () => {
       <div className={styles.header}>
         <div className={styles.headerMeta}>
           <span className={styles.headerIcon}>
-            <svg viewBox="-11.5 -10.232 23 20.463" width="18" height="18" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="0" cy="0" r="2.05" fill="#61dafb" />
-              <g stroke="#61dafb" strokeWidth="1" fill="none">
-                <ellipse rx="11" ry="4.2" />
-                <ellipse rx="11" ry="4.2" transform="rotate(60)" />
-                <ellipse rx="11" ry="4.2" transform="rotate(120)" />
-              </g>
-            </svg>
+            <Workflow size={16} strokeWidth={2} color="#0f172a" />
           </span>
           <h1 className={styles.headerTitle}>Workflow Builder</h1>
         </div>

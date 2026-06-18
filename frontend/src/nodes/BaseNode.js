@@ -1,17 +1,8 @@
-// BaseNode.js
-// Root element for every pipeline node — manages handles and delegates
-// all visual rendering to StickyNode.
+// BaseNode.js — manages handles and delegates visual rendering to StickyNode.
 
 import { Handle, Position } from 'reactflow';
 import { StickyNode } from '../components/StickyNode';
 
-/**
- * @param {string} id        — ReactFlow node ID (used for the number badge)
- * @param {string} nodeType  — key into NODE_CONFIGS (e.g. "customInput")
- * @param {Array}  inputs    — target handles: [{ id, style? }, ...]
- * @param {Array}  outputs   — source handles: [{ id, style? }, ...]
- * @param {ReactNode} children — content rendered inside the card
- */
 export const BaseNode = ({ id, nodeType, inputs = [], outputs = [], children, style }) => {
   const nodeNumber = id
     ? String(id.split('-').pop()).padStart(2, '0')

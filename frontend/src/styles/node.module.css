@@ -191,12 +191,6 @@
   line-height: 1.5;
 }
 
-.hintText {
-  font-size: 10px;
-  color: rgba(0, 0, 0, 0.35);
-  margin-top: 4px;
-  line-height: 1.4;
-}
 
 /* ── Text node: auto-resize textarea ── */
 .textArea {

@@ -41,9 +41,9 @@ export const SidebarNode = ({ type }) => {
     <div
       className={styles.nodeRow}
       style={{
-        '--node-bg':     config.bgColor,         // same pastel as canvas sticky note
-        '--node-color':  config.pinColor,         // accent for dot and icon
-        '--node-border': `${config.pinColor}28`,  // ~16 % opacity tint of accent
+        '--node-bg':     config.bgColor,
+        '--node-color':  config.pinColor,
+        '--node-border': `${config.pinColor}28`,
       }}
       draggable
       onDragStart={onDragStart}
